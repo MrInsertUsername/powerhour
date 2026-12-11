@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://8nrc8ax7k158"]
+
+[ext_resource type="Texture2D" uid="uid://br7bovbvubu7r" path="res://scripts/room1dither.png" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://db1t1skffo734" path="res://scenes/crank.tscn" id="1_nnsk1"]
+
+[node name="infront" type="Node2D" unique_id=1089936473]
+
+[node name="Room1Dither" type="Sprite2D" parent="." unique_id=2145267622]
+texture_filter = 1
+texture = ExtResource("1_4wyf3")
+
+[node name="crank" parent="." unique_id=253486060 instance=ExtResource("1_nnsk1")]
+position = Vector2(0, -10)

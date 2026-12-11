@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://buxxynu7vhyvc"]
+
+[ext_resource type="Script" uid="uid://cl0kwxsn7eevk" path="res://scripts/world.gd" id="1_qfnet"]
+[ext_resource type="Script" uid="uid://chx4xbsp33ipx" path="res://scenes/camera.gd" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://ckeynjqc5ng23" path="res://scenes/behind.tscn" id="3_i7141"]
+[ext_resource type="Script" uid="uid://bdycdq4aihema" path="res://scripts/hideshow.gd" id="4_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://8nrc8ax7k158" path="res://scenes/front.tscn" id="5_7r4gi"]
+[ext_resource type="Script" uid="uid://rvbcs173varv" path="res://scripts/lookbehind.gd" id="6_w7kh3"]
+[ext_resource type="Script" uid="uid://bqa47n0mk3dn4" path="res://scripts/fade.gd" id="7_7r4gi"]
+[ext_resource type="Shader" uid="uid://btxmmf8t5qnrk" path="res://scripts/dither.gdshader" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://cmgyglt3bcfx6" path="res://scenes/power_progress_bar.tscn" id="8_4mrxx"]
+[ext_resource type="Script" uid="uid://b5mc3d2r6r753" path="res://scripts/lighting.gd" id="8_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://dqqi2581wnhqh" path="res://scenes/jumpscare.tscn" id="10_w7kh3"]
+[ext_resource type="AudioStream" uid="uid://xos2ocws5xbe" path="res://sound/breathing.mp3" id="11_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://birphjx0f8cna" path="res://scenes/we have 3 days left to live.tscn" id="11_q5onr"]
+[ext_resource type="FontFile" uid="uid://d2swk7xheajvr" path="res://Redaction50-Bold.ttf" id="12_jhx03"]
+[ext_resource type="AudioStream" uid="uid://bfuppso6kk35i" path="res://sound/ambience.mp3" id="15_xo05s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3hyu"]
+size = Vector2(72, 163)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7141"]
+shader = ExtResource("7_i7141")
+shader_parameter/dither_mode = 2
+shader_parameter/enable_dither = true
+shader_parameter/random_dither_animate = true
+
+[node name="world" type="Node2D" unique_id=292766887]
+script = ExtResource("1_qfnet")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=303828830]
+zoom = Vector2(1.1, 1.1)
+script = ExtResource("2_rwgxs")
+
+[node name="AnimatedSprite2D" parent="Camera2D" unique_id=472028374 instance=ExtResource("10_w7kh3")]
+visible = false
+z_index = 1
+scale = Vector2(0.5, 0.5)
+
+[node name="behind" parent="." unique_id=1763224125 instance=ExtResource("3_i7141")]
+visible = false
+script = ExtResource("4_4mrxx")
+
+[node name="infront" parent="." unique_id=1089936473 instance=ExtResource("5_7r4gi")]
+script = ExtResource("4_4mrxx")
+
+[node name="lookbehind" type="Area2D" parent="." unique_id=66845161]
+script = ExtResource("6_w7kh3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="lookbehind" unique_id=666119210]
+position = Vector2(140, 0)
+shape = SubResource("RectangleShape2D_e3hyu")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="lookbehind" unique_id=2118316877]
+position = Vector2(-140, 0)
+shape = SubResource("RectangleShape2D_e3hyu")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=2058266436]
+color = Color(1, 0.8627451, 1, 1)
+energy = 0.9
+blend_mode = 1
+script = ExtResource("8_o8fc1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=480591162]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=287292116]
+material = SubResource("ShaderMaterial_i7141")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PowerProgressBar" parent="CanvasLayer" unique_id=547453403 instance=ExtResource("8_4mrxx")]
+
+[node name="fade" type="ColorRect" parent="CanvasLayer" unique_id=2040813080]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("7_7r4gi")
+
+[node name="Label" parent="CanvasLayer" unique_id=1077710236 instance=ExtResource("11_q5onr")]
+theme_override_fonts/font = ExtResource("12_jhx03")
+
+[node name="Breathing" type="AudioStreamPlayer" parent="." unique_id=1653523341]
+stream = ExtResource("11_e3hyu")
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=497271052]
+stream = ExtResource("15_xo05s")
+autoplay = true
+
+[connection signal="mouse_entered" from="lookbehind" to="lookbehind" method="_on_mouse_entered"]

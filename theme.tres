@@ -1,0 +1,35 @@
+[gd_resource type="Theme" format=3 uid="uid://cnxlg6cmqigvp"]
+
+[ext_resource type="FontFile" uid="uid://d2swk7xheajvr" path="res://Redaction50-Bold.ttf" id="1_e1x85"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bdt2"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q7v05"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i7y4x"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8m7bo"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/fonts/font = ExtResource("1_e1x85")
+Button/styles/hover = SubResource("StyleBoxFlat_1bdt2")
+Button/styles/hover_mirrored = SubResource("StyleBoxFlat_q7v05")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_q7v05")
+Button/styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_i7y4x")
+Button/styles/normal = SubResource("StyleBoxFlat_i7y4x")
+Button/styles/normal_mirrored = SubResource("StyleBoxFlat_8m7bo")
+Button/styles/pressed = SubResource("StyleBoxFlat_8m7bo")
+Button/styles/pressed_mirrored = SubResource("StyleBoxFlat_8m7bo")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b16ta6pn7fu1y"]
+
+[ext_resource type="Theme" uid="uid://cnxlg6cmqigvp" path="res://theme.tres" id="1_mi6dp"]
+[ext_resource type="Script" uid="uid://o5kovdyflxa8" path="res://scripts/button.gd" id="2_rhj8v"]
+
+[node name="Button" type="Button" unique_id=312028433]
+offset_right = 238.0
+offset_bottom = 100.0
+theme = ExtResource("1_mi6dp")
+theme_override_font_sizes/font_size = 31
+text = "PLAY GAME"
+script = ExtResource("2_rhj8v")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

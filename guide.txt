@@ -1,0 +1,8 @@
+The goal of the game is to crank enough to fill the power meter.
+This can be done by holding left-click while rotating around your cursor the crank.
+By moving your mouse to any side of the screen, you will look behind you.
+While the hallway looks dark, you can press space to flash the hallway at your mouse position, making it partly visible temporarily.
+Your main threat moves throughout this hallway, and if you manage to flash its face, it will move back.
+The creature's movement is signaled by the sound of its footsteps, while its closeness can be heard by the volume of its breathing.
+Its breathing can only be heard when looking behind you.
+Every time you flash the creature, it grows angrier, moving faster.

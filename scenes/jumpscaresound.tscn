@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://p7nkcoqw3y8d"]
+
+[ext_resource type="AudioStream" uid="uid://esaut11dycql" path="res://sound/jumpscare.mp3" id="1_j6kpl"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=498430287]
+stream = ExtResource("1_j6kpl")
+volume_db = 15.0

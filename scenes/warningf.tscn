@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ccruhyivs117m"]
+
+[ext_resource type="FontFile" uid="uid://d2swk7xheajvr" path="res://Redaction50-Bold.ttf" id="1_3ohue"]
+[ext_resource type="PackedScene" uid="uid://b16ta6pn7fu1y" path="res://scenes/button.tscn" id="2_c4rar"]
+
+[node name="Control" type="Control" unique_id=923614835]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1920011274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=550241065]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = -61.0
+offset_right = 141.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_3ohue")
+theme_override_font_sizes/normal_font_size = 10
+text = "WARNING:
+THIS IS A HORROR GAME THAT CONTAINS FLASHING LIGHTS, LOUD NOISES, AND JUMPSCARES."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" parent="." unique_id=312028433 instance=ExtResource("2_c4rar")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = 34.75
+offset_right = 51.0
+offset_bottom = 71.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "I understand"
+scene = "res://scenes/main menu.tscn"

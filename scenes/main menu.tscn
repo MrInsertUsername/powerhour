@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://j7nr8ydya22j"]
+
+[ext_resource type="PackedScene" uid="uid://b16ta6pn7fu1y" path="res://scenes/button.tscn" id="1_5hgee"]
+[ext_resource type="Texture2D" uid="uid://dx7k3yrp4gp80" path="res://sprites/Untitled2_20261209225837.png" id="2_12vek"]
+[ext_resource type="Script" uid="uid://dnl1uuisovy78" path="res://scripts/jumpscarered.gd" id="2_xsilq"]
+
+[node name="Control" type="Control" unique_id=885349195]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=862441152]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=689518113]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -42.0
+offset_bottom = 42.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Button" parent="VBoxContainer" unique_id=312028433 instance=ExtResource("1_5hgee")]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 11
+scene = "res://scenes/world.tscn"
+
+[node name="Button2" parent="VBoxContainer" unique_id=319498721 instance=ExtResource("1_5hgee")]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 11
+text = "GUIDE"
+scene = "res://scenes/world.tscn"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=160302888]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -82.0
+offset_right = 5335.7974
+offset_bottom = 4632.2856
+grow_vertical = 2
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("2_12vek")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1312002162]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+script = ExtResource("2_xsilq")
